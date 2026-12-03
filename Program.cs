@@ -9,6 +9,14 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
+// Apply any pending EF Core migrations before serving requests.
+// This creates the BookCategory table when the database is behind the model.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<Chincisan_Laura_Lab2Context>();
+    db.Database.Migrate();
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
